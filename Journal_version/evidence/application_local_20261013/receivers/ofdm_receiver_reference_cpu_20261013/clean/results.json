@@ -1,0 +1,889 @@
+{
+  "channel": {
+    "version": "ofdm64_gaussian_tdlc_v1",
+    "subcarriers": 64,
+    "spacing_hz": 30000.0,
+    "cp_samples": 16,
+    "delay_spread_s": 3e-07,
+    "esno_db": 10.0,
+    "activity": 0.0,
+    "interference_power": 1.0,
+    "input_law": "mixed",
+    "n": 128,
+    "pilots": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56
+    ],
+    "data": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "pilot_value": [
+      1.0,
+      0.0
+    ],
+    "frequency_order": "fftshift: -32..31",
+    "real_noise_variance": 0.05,
+    "esno_reference": "unit average energy per occupied subcarrier / complex thermal N0",
+    "profile_delays": [
+      0.0,
+      0.2099,
+      0.2219,
+      0.2329,
+      0.2176,
+      0.6366,
+      0.6448,
+      0.656,
+      0.6584,
+      0.7935,
+      0.8213,
+      0.9336,
+      1.2285,
+      1.3083,
+      2.1704,
+      2.7105,
+      4.2589,
+      4.6003,
+      5.4902,
+      5.6077,
+      6.3065,
+      6.6374,
+      7.0427,
+      8.6523
+    ],
+    "profile_powers_db": [
+      -4.4,
+      -1.2,
+      -3.5,
+      -5.2,
+      -2.5,
+      0.0,
+      -2.2,
+      -3.9,
+      -7.4,
+      -7.1,
+      -10.7,
+      -11.1,
+      -5.1,
+      -6.8,
+      -8.7,
+      -13.2,
+      -13.9,
+      -13.9,
+      -15.8,
+      -17.1,
+      -16.0,
+      -15.7,
+      -21.6,
+      -22.8
+    ],
+    "fading": "independent proper Gaussian taps; shared within block; no receiver CSI",
+    "interference": "independent proper Gaussian coordinates; one hidden Bernoulli per block",
+    "implementation": "frequency response at fractional delays; sufficient-CP block-static model, not Sionna SoS",
+    "guards": "all 64 carriers occupied, including DC; no RF guard-band model"
+  },
+  "receiver": {
+    "seconds": 13.063750224857358,
+    "trace": [
+      {
+        "update": 100,
+        "loss": 1.3743993043899536,
+        "seconds": 0.26986646026489325
+      },
+      {
+        "update": 200,
+        "loss": 1.2421342134475708,
+        "seconds": 0.532201802066993
+      },
+      {
+        "update": 300,
+        "loss": 1.0953052043914795,
+        "seconds": 0.7899475190206431
+      },
+      {
+        "update": 400,
+        "loss": 1.016436219215393,
+        "seconds": 1.0476450860733166
+      },
+      {
+        "update": 500,
+        "loss": 0.9657074809074402,
+        "seconds": 1.3073406870826147
+      },
+      {
+        "update": 600,
+        "loss": 0.9163110852241516,
+        "seconds": 1.568442326009972
+      },
+      {
+        "update": 700,
+        "loss": 0.8613564372062683,
+        "seconds": 1.8295075430360157
+      },
+      {
+        "update": 800,
+        "loss": 0.8202454447746277,
+        "seconds": 2.091920972103253
+      },
+      {
+        "update": 900,
+        "loss": 0.7832757830619812,
+        "seconds": 2.354292217089096
+      },
+      {
+        "update": 1000,
+        "loss": 0.7923215627670288,
+        "seconds": 2.6164586499508005
+      },
+      {
+        "update": 1100,
+        "loss": 0.7326537370681763,
+        "seconds": 2.8793287469015922
+      },
+      {
+        "update": 1200,
+        "loss": 0.7508485913276672,
+        "seconds": 3.1408226900093723
+      },
+      {
+        "update": 1300,
+        "loss": 0.7254380583763123,
+        "seconds": 3.4019687169929966
+      },
+      {
+        "update": 1400,
+        "loss": 0.7688009142875671,
+        "seconds": 3.663846145005664
+      },
+      {
+        "update": 1500,
+        "loss": 0.7192218899726868,
+        "seconds": 3.9256683771091048
+      },
+      {
+        "update": 1600,
+        "loss": 0.7240499258041382,
+        "seconds": 4.188278520043241
+      },
+      {
+        "update": 1700,
+        "loss": 0.7000874876976013,
+        "seconds": 4.4515515640378
+      },
+      {
+        "update": 1800,
+        "loss": 0.6914930939674377,
+        "seconds": 4.7133214899513405
+      },
+      {
+        "update": 1900,
+        "loss": 0.7164119482040405,
+        "seconds": 4.972800000832649
+      },
+      {
+        "update": 2000,
+        "loss": 0.6555929183959961,
+        "seconds": 5.232078361936146
+      },
+      {
+        "update": 2100,
+        "loss": 0.6706310510635376,
+        "seconds": 5.49241917397012
+      },
+      {
+        "update": 2200,
+        "loss": 0.6953901648521423,
+        "seconds": 5.752743107965216
+      },
+      {
+        "update": 2300,
+        "loss": 0.6385456919670105,
+        "seconds": 6.013502514833817
+      },
+      {
+        "update": 2400,
+        "loss": 0.6803332567214966,
+        "seconds": 6.274242593644885
+      },
+      {
+        "update": 2500,
+        "loss": 0.6246203184127808,
+        "seconds": 6.533709985669702
+      },
+      {
+        "update": 2600,
+        "loss": 0.6865364909172058,
+        "seconds": 6.793719342589611
+      },
+      {
+        "update": 2700,
+        "loss": 0.6606632471084595,
+        "seconds": 7.051983642479172
+      },
+      {
+        "update": 2800,
+        "loss": 0.669034481048584,
+        "seconds": 7.310453788464656
+      },
+      {
+        "update": 2900,
+        "loss": 0.6552279591560364,
+        "seconds": 7.5742430806858465
+      },
+      {
+        "update": 3000,
+        "loss": 0.6357535719871521,
+        "seconds": 7.8341256045678165
+      },
+      {
+        "update": 3100,
+        "loss": 0.6531742811203003,
+        "seconds": 8.09364686376648
+      },
+      {
+        "update": 3200,
+        "loss": 0.6571239233016968,
+        "seconds": 8.353427813650342
+      },
+      {
+        "update": 3300,
+        "loss": 0.6381131410598755,
+        "seconds": 8.613433557737153
+      },
+      {
+        "update": 3400,
+        "loss": 0.6518866419792175,
+        "seconds": 8.87435639280011
+      },
+      {
+        "update": 3500,
+        "loss": 0.640650749206543,
+        "seconds": 9.134745028888574
+      },
+      {
+        "update": 3600,
+        "loss": 0.6390312910079956,
+        "seconds": 9.395296737668104
+      },
+      {
+        "update": 3700,
+        "loss": 0.6163628697395325,
+        "seconds": 9.654829265433364
+      },
+      {
+        "update": 3800,
+        "loss": 0.6007300615310669,
+        "seconds": 9.915383919375017
+      },
+      {
+        "update": 3900,
+        "loss": 0.6071857213973999,
+        "seconds": 10.174915204348508
+      },
+      {
+        "update": 4000,
+        "loss": 0.6372498869895935,
+        "seconds": 10.434661409264663
+      },
+      {
+        "update": 4100,
+        "loss": 0.6401742696762085,
+        "seconds": 10.699154141359031
+      },
+      {
+        "update": 4200,
+        "loss": 0.6046561598777771,
+        "seconds": 10.961242981342366
+      },
+      {
+        "update": 4300,
+        "loss": 0.6510370969772339,
+        "seconds": 11.223951140476856
+      },
+      {
+        "update": 4400,
+        "loss": 0.609359860420227,
+        "seconds": 11.486829124594806
+      },
+      {
+        "update": 4500,
+        "loss": 0.5931658744812012,
+        "seconds": 11.749037614645204
+      },
+      {
+        "update": 4600,
+        "loss": 0.5866018533706665,
+        "seconds": 12.013245423673652
+      },
+      {
+        "update": 4700,
+        "loss": 0.6022151112556458,
+        "seconds": 12.276105714583537
+      },
+      {
+        "update": 4800,
+        "loss": 0.5629915595054626,
+        "seconds": 12.539375016640406
+      },
+      {
+        "update": 4900,
+        "loss": 0.5754120945930481,
+        "seconds": 12.80158245677012
+      },
+      {
+        "update": 5000,
+        "loss": 0.6387979388237,
+        "seconds": 13.063750224857358
+      }
+    ],
+    "constellation": [
+      0.7071068286895752,
+      0.7071068286895752,
+      0.7071068286895752,
+      -0.7071068286895752,
+      -0.7071068286895752,
+      0.7071068286895752,
+      -0.7071068286895752,
+      -0.7071068286895752
+    ],
+    "parameters": 156384
+  },
+  "curves": [
+    {
+      "esno_db": 0.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 16384,
+          "symbol_errors": 448565,
+          "bit_errors": 535117,
+          "squared_block_bit_errors": 20297657.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.4888970511300223,
+          "ber": 0.2916156223842076,
+          "bler": 1.0,
+          "ber_mc_se_blocks": 0.0009152028616799077,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 16384,
+          "symbol_errors": 448565,
+          "bit_errors": 535117,
+          "squared_block_bit_errors": 20297657.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.4888970511300223,
+          "ber": 0.2916156223842076,
+          "bler": 1.0,
+          "ber_mc_se_blocks": 0.0009152028616799077,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 5.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 16378,
+          "symbol_errors": 322410,
+          "bit_errors": 371294,
+          "squared_block_bit_errors": 11460546.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.35139901297433035,
+          "ber": 0.20233917236328125,
+          "bler": 0.9996337890625,
+          "ber_mc_se_blocks": 0.000951175456368296,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 16378,
+          "symbol_errors": 322410,
+          "bit_errors": 371294,
+          "squared_block_bit_errors": 11460546.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.35139901297433035,
+          "ber": 0.20233917236328125,
+          "bler": 0.9996337890625,
+          "ber_mc_se_blocks": 0.000951175456368296,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 10.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 16306,
+          "symbol_errors": 235203,
+          "bit_errors": 265927,
+          "squared_block_bit_errors": 7046021.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.2563509259905134,
+          "ber": 0.14491871425083705,
+          "bler": 0.9952392578125,
+          "ber_mc_se_blocks": 0.0009004087651699902,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 16306,
+          "symbol_errors": 235203,
+          "bit_errors": 265927,
+          "squared_block_bit_errors": 7046021.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.2563509259905134,
+          "ber": 0.14491871425083705,
+          "bler": 0.9952392578125,
+          "ber_mc_se_blocks": 0.0009004087651699902,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 15.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 16131,
+          "symbol_errors": 192691,
+          "bit_errors": 216292,
+          "squared_block_bit_errors": 5302844.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.21001652308872767,
+          "ber": 0.11786978585379464,
+          "bler": 0.98455810546875,
+          "ber_mc_se_blocks": 0.0008525800439298702,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 16131,
+          "symbol_errors": 192691,
+          "bit_errors": 216292,
+          "squared_block_bit_errors": 5302844.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.21001652308872767,
+          "ber": 0.11786978585379464,
+          "bler": 0.98455810546875,
+          "ber_mc_se_blocks": 0.0008525800439298702,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 20.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 15945,
+          "symbol_errors": 176960,
+          "bit_errors": 198215,
+          "squared_block_bit_errors": 4724527.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.19287109375,
+          "ber": 0.1080186026436942,
+          "bler": 0.97320556640625,
+          "ber_mc_se_blocks": 0.0008312417014286446,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 15945,
+          "symbol_errors": 176960,
+          "bit_errors": 198215,
+          "squared_block_bit_errors": 4724527.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.19287109375,
+          "ber": 0.1080186026436942,
+          "bler": 0.97320556640625,
+          "ber_mc_se_blocks": 0.0008312417014286446,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    }
+  ],
+  "conventional": [
+    {
+      "esno_db": 0.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 16365,
+          "symbol_errors": 394517,
+          "bit_errors": 463423,
+          "squared_block_bit_errors": 16125577.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.4299894060407366,
+          "ber": 0.2525454929896763,
+          "bler": 0.99884033203125,
+          "ber_mc_se_blocks": 0.0009466884664279245,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 16365,
+          "symbol_errors": 394517,
+          "bit_errors": 463423,
+          "squared_block_bit_errors": 16125577.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.4299894060407366,
+          "ber": 0.2525454929896763,
+          "bler": 0.99884033203125,
+          "ber_mc_se_blocks": 0.0009466884664279245,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 5.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 15553,
+          "symbol_errors": 228967,
+          "bit_errors": 260135,
+          "squared_block_bit_errors": 6723199.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.2495542253766741,
+          "ber": 0.14176232474190847,
+          "bler": 0.94927978515625,
+          "ber_mc_se_blocks": 0.0008775487376261378,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 15553,
+          "symbol_errors": 228967,
+          "bit_errors": 260135,
+          "squared_block_bit_errors": 6723199.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.2495542253766741,
+          "ber": 0.14176232474190847,
+          "bler": 0.94927978515625,
+          "ber_mc_se_blocks": 0.0008775487376261378,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 10.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 11972,
+          "symbol_errors": 106071,
+          "bit_errors": 118451,
+          "squared_block_bit_errors": 2120157.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.11560821533203125,
+          "ber": 0.06455067225864955,
+          "bler": 0.730712890625,
+          "ber_mc_se_blocks": 0.0006126515863731028,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 11972,
+          "symbol_errors": 106071,
+          "bit_errors": 118451,
+          "squared_block_bit_errors": 2120157.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.11560821533203125,
+          "ber": 0.06455067225864955,
+          "bler": 0.730712890625,
+          "ber_mc_se_blocks": 0.0006126515863731028,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 15.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 7703,
+          "symbol_errors": 42596,
+          "bit_errors": 47088,
+          "squared_block_bit_errors": 529190.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.04642595563616071,
+          "ber": 0.025660923549107144,
+          "bler": 0.47015380859375,
+          "ber_mc_se_blocks": 0.00034201497276435054,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 7703,
+          "symbol_errors": 42596,
+          "bit_errors": 47088,
+          "squared_block_bit_errors": 529190.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.04642595563616071,
+          "ber": 0.025660923549107144,
+          "bler": 0.47015380859375,
+          "ber_mc_se_blocks": 0.00034201497276435054,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 20.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 4667,
+          "symbol_errors": 16108,
+          "bit_errors": 17797,
+          "squared_block_bit_errors": 119861.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.017556326729910716,
+          "ber": 0.009698595319475447,
+          "bler": 0.28485107421875,
+          "ber_mc_se_blocks": 0.00017279106195073279,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 4667,
+          "symbol_errors": 16108,
+          "bit_errors": 17797,
+          "squared_block_bit_errors": 119861.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.017556326729910716,
+          "ber": 0.009698595319475447,
+          "bler": 0.28485107421875,
+          "ber_mc_se_blocks": 0.00017279106195073279,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    }
+  ],
+  "source_hashes": {
+    "conditional_drifting/application_channels.py": "2c3f7b4fe8858d188e863d6a311445179a4f3dafbd98db12e1da1abeacb3c114",
+    "conditional_drifting/ofdm_application.py": "b57f54620bcc89f03035d19730c14d3fe505d37b6703c945ecedd4f18b98d342"
+  }
+}

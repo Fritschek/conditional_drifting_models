@@ -60,4 +60,32 @@ export FAST_TEST_DEVICE=cuda
   --out-dir "$SUITE_DIR/ofdm" --resume
 "$PYTHON_BIN" scripts/report_application_local.py --kind ofdm --suite-dir "$SUITE_DIR/ofdm"
 
+"$PYTHON_BIN" -m unittest discover -s tests -p test_ofdm_structural.py
+"$PYTHON_BIN" -u scripts/run_ofdm_structural_controls.py \
+  --profile smoke --condition interference --out-dir "$SUITE_DIR/structural"
+"$PYTHON_BIN" -u scripts/run_ofdm_structural_controls.py \
+  --profile smoke --condition interference --out-dir "$SUITE_DIR/structural" --resume
+"$PYTHON_BIN" scripts/report_ofdm_followup.py --suite-dir "$SUITE_DIR/structural"
+
+"$PYTHON_BIN" -m unittest discover -s tests -p test_ofdm_architecture_screen.py
+"$PYTHON_BIN" -u scripts/run_ofdm_architecture_screen.py \
+  --profile smoke --condition interference --out-dir "$SUITE_DIR/architecture"
+"$PYTHON_BIN" -u scripts/run_ofdm_architecture_screen.py \
+  --profile smoke --condition interference --out-dir "$SUITE_DIR/architecture" --resume
+"$PYTHON_BIN" scripts/report_ofdm_architecture_screen.py --suite-dir "$SUITE_DIR/architecture"
+
+"$PYTHON_BIN" -m unittest discover -s tests -p test_ofdm_wgan_gp.py
+"$PYTHON_BIN" -m unittest discover -s tests -p test_ofdm_phase_models.py
+"$PYTHON_BIN" -u scripts/run_ofdm_wgan_gp.py \
+  --profile smoke --condition interference --out-dir "$SUITE_DIR/wgan_gp"
+"$PYTHON_BIN" -u scripts/run_ofdm_wgan_gp.py \
+  --profile smoke --condition interference --out-dir "$SUITE_DIR/wgan_gp" --resume
+"$PYTHON_BIN" scripts/report_ofdm_wgan_gp.py --suite-dir "$SUITE_DIR/wgan_gp"
+
+"$PYTHON_BIN" -u scripts/run_ofdm_phase_panel.py \
+  --profile smoke --condition interference --out-dir "$SUITE_DIR/phase"
+"$PYTHON_BIN" -u scripts/run_ofdm_phase_panel.py \
+  --profile smoke --condition interference --out-dir "$SUITE_DIR/phase" --resume
+"$PYTHON_BIN" scripts/report_ofdm_phase_panel.py --suite-dir "$SUITE_DIR/phase"
+
 echo "[preflight] complete; this is an environment/execution check, not a scientific campaign."

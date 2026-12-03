@@ -1,8 +1,83 @@
 # Experiment status for the next handoff
 
-Updated 13 October 2026. This is the current status index. Earlier assessment documents
+Updated 3 November 2026. This is the current status index. Earlier assessment documents
 retain their historical recommendations; do not interpret them as an unexecuted
 queue when the work is marked complete below.
+
+## Current framing and completed clean panel
+
+The [agreed direction](fast_channel_study_direction_20261103.md) is a comparative
+study of fast wireless channel simulators, not an effort to establish Sinkhorn
+dominance. It contains the current experiment priorities and interpretation.
+
+The clean phase panel finished on 14 October. The 3 November audit verified
+46 sources, 50 checkpoints and 225 test rows. See
+`results/ofdm_phase_clean_20261014/report.md`. The teacher passed validation
+and both consistency endpoints were evaluated. All results remain a
+one-generator-seed, three-receiver-seed development screen. Interference has
+not started; nothing is running. Fresh generator confirmation, WGAN adequacy
+and transmitter optimization remain open. No cluster campaign was launched.
+
+The sections below retain the historical sequence and are superseded by this
+status and the linked direction document where they describe pending work.
+
+## Historical status: phase panel started, 14 October
+
+The [separately frozen protocol](ofdm_phase_protocol_20261014.md) has passed
+CPU/CUDA smoke, resume and strict numerical audits. Clean-channel scientific
+execution is running, with interference next. The grid includes phase-Sinkhorn1,
+flow4/8/16/32, DDIM5/10/20/50 and a79-evaluation EDM teacher. Consistency1/2 is
+conditional on teacher adequacy. All endpoints use three receiver seeds.
+No cluster job is submitted; final scientific results are not available yet.
+
+## WGAN-GP comparison complete; modern structured panel prepared
+
+The [same-generator WGAN-GP screen](ofdm_gp_results_20261014.md) completed in
+both OFDM conditions. All four critic/raw/EMA endpoints and three paired
+receiver seeds are retained. Validation selects five critics/raw, but the
+adequacy gate fails in both conditions. Test BER is 0.169196/0.216706 versus
+Sinkhorn 0.068106/0.088880 and physical training 0.064341/0.085176. This is
+baseline development, not a final family ranking. Strict audits pass for all
+225 test rows and 45 validation rows; compact evidence and curves are exported.
+
+The [phase-structured adapter](ofdm_phase_structure_20261014.md) supports
+Sinkhorn, flow, DDIM and consistency, with an iterative EDM teacher sampler.
+Twenty focused tests pass on CPU/CUDA. Full-budget adapted-model comparisons,
+teacher adequacy, WGAN adequacy, fresh generator confirmations and bounded
+transmitter optimization remain pending. No simulation is running or cluster
+job submitted. Earlier historical next-action lists are superseded here.
+
+## Architecture/reuse screen completed
+
+The [new controlled screen](ofdm_architecture_results_20261014.md) is complete:
+five Sinkhorn architecture/input-regime arms per clean/interference condition,
+with one generator seed and three paired receiver seeds. Matched-latent
+multiplicative BER is 0.066224/0.087234 versus generic 0.106643/0.125854 and
+physical-trained 0.062017/0.083962. Larger latent size alone does not help;
+1024-anchor reuse changes multiplicative performance little in this screen.
+Both heads are learned from observed pairs with the same normalized K64 loss.
+Structural Gaussian/mixture controls remain stronger; rare-interference
+behavior and energy tails are imperfect. Tests and 225-point physical audits
+pass. No simulation is running and no cluster campaign was submitted.
+Next: comparable structural priors for competitors, independent-generator
+confirmation and bounded learned-constellation utility. This is an architecture
+result, not evidence that Sinkhorn is better than other losses with that prior.
+
+## Structural controls and continuations completed
+
+The [new follow-up](ofdm_followup_results_20261013.md) implements the assessment's
+observed-pair shared-covariance controls. Clean and interference fits completed,
+with three paired receiver seeds each. Both designated controls approach
+physical-trained BER and pass the predeclared development gate. Larger saved-
+checkpoint energy panels confirm deficient mean energy and variation for the
+parent Sinkhorn/Flow models. Source/checkpoint and paired-statistic audits pass.
+Both separately declared 10k/20k/40k continuations completed locally and passed
+their 105-point audits. Neither family passes the validation adequacy gate in
+either condition. Sinkhorn's energy tails and SWD improve with budget, but
+receiver recovery is small in clean fading and reverses under interference.
+All simulations have finished. No HPC job or final confirmation campaign was
+launched. The subsequent conditional architecture/input-anchor intervention
+is completed above. Learned-constellation and secondary SSPA WGAN work remain pending.
 
 ## Independent application audit, 13 October
 

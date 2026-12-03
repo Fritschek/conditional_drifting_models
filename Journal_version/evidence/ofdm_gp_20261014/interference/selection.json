@@ -1,0 +1,15 @@
+{
+  "manifest_sha256": "b66a11bb194ae04987a9a57125ac584b3a61a8960519666fde447e26dc9633e9",
+  "selected": "critic5_raw",
+  "validation_means": {
+    "analytic": 0.08606102353050595,
+    "critic1_raw": 0.4732429867699033,
+    "critic1_ema": 0.4891542707170759,
+    "critic5_raw": 0.2179078601655506,
+    "critic5_ema": 0.4178277878534226,
+    "sinkhorn": 0.08993566603887648,
+    "structural_gaussian": 0.08731297084263394,
+    "structural_mixture": 0.08575366792224703
+  },
+  "adequate": false
+}

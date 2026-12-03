@@ -1,0 +1,107 @@
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\usepackage{amsmath,graphicx,xcolor,booktabs,colortbl,tikz}
+\usetikzlibrary{arrows.meta}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{172A3A}
+\definecolor{muted}{HTML}{4A5E6D}
+\definecolor{teal}{HTML}{006A62}
+\definecolor{blue}{HTML}{305D92}
+\definecolor{hairline}{HTML}{B9C9CF}
+\definecolor{pale}{HTML}{EEF5F4}
+\graphicspath{{assets/}}
+\qrset{padding}
+
+\newcommand{\papertitle}{Conditional Drifting Models\par for Learned Channel Simulation}
+\newcommand{\paperauthors}{Rick Fritschek and Rafael F. Schaefer}
+\newcommand{\affiliation}{Chair of Information Theory and Machine Learning, TU Dresden}
+\newcommand{\projecturl}{https://github.com/Fritschek/conditional_drifting_models_public}
+\newcommand{\driftingref}{\href{https://arxiv.org/abs/2602.04770}{Deng et al., \emph{Generative Modeling via Drifting}, 2026.}}
+\newcommand{\channelpreprint}{\href{https://arxiv.org/abs/2606.17893}{Fritschek and Schaefer, arXiv:2606.17893}}
+\newcommand{\batchtimingcontext}{Measured on the same GPU with batches of 512 channel samples.}
+
+\newcommand{\samplingPaths}{%
+  \begingroup\fontsize{11}{13}\selectfont
+  \begin{tikzpicture}[
+    font=\sffamily,baseline=(current bounding box.center),
+    step/.style={draw=##1,fill=##1!7,rounded corners=2pt,minimum width=1.55cm,minimum height=0.80cm,inner sep=4pt},
+    go/.style={-{Stealth[length=2.5mm]},semithick}]
+    \node[anchor=west,text=teal,font=\bfseries] at (0,0) {One-shot drifting};
+    \node[step=teal] (start) at (4.65,0) {$(x,z)$};
+    \node[step=teal] (gen) at (7.15,0) {$g_\theta$};
+    \node[step=teal] (out) at (9.65,0) {$\hat y$};
+    \draw[go,teal] (start) -- (gen);
+    \draw[go,teal] (gen) -- (out);
+    \node[anchor=west,text=blue,font=\bfseries] at (0,-1.1) {Iterative diffusion};
+    \node[step=blue] (noise) at (4.65,-1.1) {$z_T$};
+    \node[step=blue] (one) at (6.75,-1.1) {$z_{T-1}$};
+    \node (more) at (8.2,-1.1) {$\cdots$};
+    \node[step=blue] (sample) at (9.65,-1.1) {$\hat y$};
+    \draw[go,blue] (noise) -- (one);
+    \draw[go,blue] (one) -- (more);
+    \draw[go,blue] (more) -- (sample);
+  \end{tikzpicture}\endgroup
+}
+
+\newcommand{\drifttarget}{\tilde g_i=\operatorname{stopgrad}\!\left(g_i+\eta V(g_i)\right)}
+\newcommand{\productkernel}{k((x,y),(x',y'))=k_x(x,x')\,k_y(y,y')}
+\newcommand{\directDriftDiagram}{%
+  \begingroup\fontsize{10}{12}\selectfont
+  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\sffamily]
+    \foreach \shift/\heading in {0/Observed and generated,4.85/Detached targets}{
+      \begin{scope}[xshift=\shift cm]
+        \node[font=\bfseries] at (1.90,2.38) {\heading};
+        \draw[->,hairline] (0,0) -- (3.85,0) node[right,text=muted] {$y_1$};
+        \draw[->,hairline] (0,0) -- (0,1.98) node[below right,text=muted] {$y_2$};
+        \foreach \outx/\outy in {2.48/.90,2.65/1.56,2.92/1.29,3.23/1.63,3.28/.97,3.48/1.38}
+          \fill[blue] (\outx,\outy) circle (1.9pt);
+      \end{scope}
+    }
+    \foreach \outx/\outy in {.55/.53,.70/1.02,.93/.68,1.05/1.28,1.23/.57}
+      \fill[teal] (\outx,\outy) circle (1.9pt);
+    \begin{scope}[xshift=4.85cm]
+      \foreach \startx/\starty/\targetx/\targety in {.55/.53/1.46/.40,.70/1.02/1.60/1.06,.93/.68/1.94/.76,1.05/1.28/2.04/1.52,1.23/.57/2.29/.57}{
+        \fill[teal!25] (\startx,\starty) circle (1.5pt);
+        \draw[->,thick,teal!75] (\startx,\starty) -- (\targetx,\targety);
+        \fill[teal] (\targetx,\targety) circle (1.9pt);
+      }
+    \end{scope}
+    \draw[->,thick,muted] (4.11,1.04) -- (4.56,1.04);
+    \fill[blue] (2.05,-.55) circle (1.9pt) node[right,text=muted] {Observed};
+    \fill[teal] (5.00,-.55) circle (1.9pt) node[right,text=muted] {Generator};
+  \end{tikzpicture}\endgroup
+}
+
+\newcommand{\swdnumbers}{%
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    & AWGN & Rayleigh & SSPA & OptFib \\
+    \midrule
+    \textcolor{teal}{Drifting} & 0.0100 & 0.0085 & 0.0060 & 0.0275 \\
+    WGAN & 0.0198 & 0.0171 & 0.0287 & 0.0414 \\
+    \textcolor{blue}{DDIM-100} & \textbf{0.0042} & \textbf{0.0044} & \textbf{0.0024} & 0.0584 \\
+    \textcolor{blue}{DDPM} & 0.0070 & 0.0079 & 0.0032 & \textbf{0.0088} \\
+    \bottomrule
+  \end{tabular*}%
+}
+
+\newcommand{\swdspread}[2]{#1\,{\color{muted}$\pm$\,#2}}
+\newcommand{\swdConferenceTable}{%
+  \begingroup\setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{@{}p{.20\linewidth}*{4}{>{\raggedleft\arraybackslash}p{.20\linewidth}}@{}}
+    \toprule
+    Method & AWGN & Rayleigh & SSPA & OptFib \\
+    \midrule
+    \rowcolor{pale}\textcolor{teal}{\textbf{Drifting}} & \swdspread{0.0100}{0.0007} & \swdspread{0.0085}{0.0012} & \swdspread{0.0060}{0.0008} & \swdspread{0.0275}{0.0104} \\
+    WGAN & \swdspread{0.0198}{0.0050} & \swdspread{0.0171}{0.0050} & \swdspread{0.0287}{0.0156} & \swdspread{0.0414}{0.0179} \\
+    \midrule
+    DDPM & \swdspread{0.0070}{0.0004} & \swdspread{0.0079}{0.0008} & \swdspread{0.0032}{0.0005} & \swdspread{\textbf{0.0088}}{0.0019} \\
+    DDIM-100 & \swdspread{\textbf{0.0042}}{0.0006} & \swdspread{\textbf{0.0044}}{0.0007} & \swdspread{\textbf{0.0024}}{0.0004} & \swdspread{0.0584}{0.0148} \\
+    DDIM-50 & \swdspread{0.0064}{0.0004} & \swdspread{0.0066}{0.0010} & \swdspread{0.0030}{0.0005} & -- \\
+    DDIM-20 & \swdspread{0.0143}{0.0003} & \swdspread{0.0146}{0.0014} & \swdspread{0.0056}{0.0006} & -- \\
+    DDIM-10 & \swdspread{0.0264}{0.0004} & \swdspread{0.0271}{0.0013} & \swdspread{0.0092}{0.0008} & -- \\
+    \bottomrule
+  \end{tabular}\endgroup
+}
+
+\newcommand{\serplot}{\includegraphics[width=\linewidth]{awgn_ser_symbolic_direct_compare.pdf}}

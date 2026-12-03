@@ -1,5 +1,109 @@
 # Journal resubmission handover
 
+## Current direction and status, 3 November
+
+The agreed journal framing is now an application-led comparative study of
+fast wireless channel simulators, with Sinkhorn as one candidate. Read
+[the direction and experiment priorities](fast_channel_study_direction_20261103.md)
+first. This supersedes the older Sinkhorn-led scope and pending-work statements
+below; frozen protocols remain unchanged.
+
+The clean phase panel completed on 14 October despite the interaction being
+interrupted. Its strict audit now passes: 46 sources, 50 checkpoints and
+225 physical-test rows. The report is saved at
+`results/ofdm_phase_clean_20261014/report.md`. Low-step flow/DDIM and one-step
+consistency are competitive; phase-structured Sinkhorn is worse than the
+multiplicative Sinkhorn control in this screen. One generator seed and three
+receiver seeds do not establish a final ranking. The interference phase panel
+has not started. No simulation is running. Latest work remains uncommitted.
+
+Next finish that interference comparison, resolve baseline adequacy and
+sampling-step behavior, confirm validation-selected configurations with fresh
+generator seeds, and evaluate transmitter optimization. No new run was launched
+during this status/framing update.
+
+## Historical status: phase panel started, 14 October
+
+The [new frozen protocol](ofdm_phase_protocol_20261014.md) now covers the
+phase-structured Sinkhorn, flow4/8/16/32, DDIM5/10/20/50 and iterative EDM
+teacher comparison. CPU/CUDA full-path smoke, resume and audits passed.
+Scientific clean-channel execution has started at
+`results/ofdm_phase_clean_20261014`; interference is queued next. Each sampling
+endpoint receives three new paired receiver seeds. The teacher is validated
+before any scientific consistency distillation; failed teacher adequacy must
+not be reported as a failed student. The sections below record prior completed
+stages. Do not treat this running panel as completed evidence yet.
+
+## Same-generator WGAN comparison completed, 14 October
+
+Start with [the WGAN-GP development results](ofdm_gp_results_20261014.md)
+and [portable records/curves](evidence/ofdm_gp_20261014/README.md). Both
+clean/interference runs are complete and audited. Five critic steps with raw
+weights are selected by independent validation in both conditions, but fail
+the adequacy gate: test BER is 0.169196/0.216706 versus Sinkhorn
+0.068106/0.088880 and physical training 0.064341/0.085176. Do not present this
+as a final win over a tuned WGAN. All four schedule/raw/EMA endpoints remain
+visible. One generator seed, three new paired receiver seeds, 225 test rows.
+
+The [shared phase-structure adapter](ofdm_phase_structure_20261014.md) is now
+implemented for Sinkhorn, flow, DDIM and consistency, including the authors'
+iterative Heun sampler for checking the EDM teacher before distillation.
+Twenty OFDM CPU/CUDA tests pass, including six for the new phase adapter.
+These are implementation checks, not completed few-step performance runs.
+Next freeze and run that bounded panel and resolve WGAN adequacy, then consider
+fresh generator confirmations and bounded transmitter optimization. Previous
+sources/results are unchanged. No job is running, no dependency was changed,
+and no cluster campaign or commit was made.
+
+## Agreed comparison scope
+
+Use the application framing: one-shot wireless channel simulation with
+Sinkhorn drifting, without stretching architecture/conditioning novelty.
+The [fast-baseline comparison plan](ofdm_fast_comparison_plan_20261014.md)
+includes structure-matched WGAN-GP, consistency distillation at one/two
+evaluations, low-step flow matching and DDIM, plus the strong structural
+statistical controls. Existing pinned adapters cover the generic fast methods.
+The structural adaptation is implemented/tested, but its performance and
+baseline adequacy are not yet established. The comparison plan is distinct
+from the separately frozen and executed WGAN development protocol.
+
+## Architecture intervention completed, 14 October
+
+Start with [the architecture/reuse results](ofdm_architecture_results_20261014.md)
+and [compact records and figures](evidence/ofdm_architecture_20261013/README.md).
+At the same 2.56m observation budget, K64 loss and approximately 600k parameters,
+the multiplicative neural generator improves physical-test BER from
+0.106643 to 0.066224 (clean) and 0.125854 to 0.087234 (interference), compared
+with the matched-latent generic model. Physical-trained references are
+0.062017 and 0.083962. Both fading and additive-noise heads are learned through
+Sinkhorn, without true channel statistics or latent-state labels. Restricting
+input anchors to 1024 barely changes the multiplicative result in this screen.
+One generator seed and three receiver seeds per arm do not establish a final
+family ranking. Structural likelihood controls remain stronger. Active-block
+interference behavior and energy tails are not fully repaired.
+
+All runs/tests/audits completed; nothing remains running. Next assess fair
+structure-aware competitors, fresh-generator confirmation and bounded
+learned-constellation utility. Do not freeze a cluster campaign comparing the
+new structured generator only against generic neural baselines. No commit or
+cluster submission was made. This supersedes the next-action recommendation
+in the historical continuation section below.
+
+## Structural controls and generator continuations completed
+
+Read [the latest follow-up](ofdm_followup_results_20261013.md) before the earlier
+assessment below. Observed-pair Gaussian/mixture fitting now passes the physical
+receiver transfer gate using small structural models, with three paired receiver
+seeds. It also confirms that the existing generic generators miss energy
+variation. The explicit 10k/20k/40k Sinkhorn/Flow continuations have completed
+in both conditions, with all source/checkpoint/paired-count audits passing.
+Neither family passes the predeclared adequacy gate. Sinkhorn improves some
+distribution summaries but retains a large BER gap, and its interference BER
+worsens with budget. This motivated the subsequently completed
+architecture/input-diversity intervention above. Compact
+control and trajectory evidence, including a figure, is available separately
+from ignored checkpoints. The preliminary receiver export omission is repaired.
+
 ## Independent application assessment, 13 October
 
 Start with the [new assessment and bounded next handover](application_local_assessment_20261013.md).

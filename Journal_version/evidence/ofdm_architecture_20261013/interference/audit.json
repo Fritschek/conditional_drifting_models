@@ -1,0 +1,185 @@
+{
+  "manifest_sha256": "8facc8c085d64fa037be7d1f46c8ab789c52862cad14eac7a48fa593314ec221",
+  "result_sha256": "cf7ce0f0ba94ce51c7ef3141a86958b1ae4c2bac699db7c12cb672a4b8bf6bca",
+  "reporter_sha256": "f0dbfc9e5a3272c3e9d83d3fb042dc9fbfbd7478a2b9a05ca32519f7c030b30b",
+  "checked_sources": 42,
+  "checked_checkpoints": 29,
+  "receiver_curve_points": 120,
+  "summary": {
+    "analytic": {
+      "ber_mean": 0.08396185012090773,
+      "receiver_seed_sd": 0.00026932242000102306,
+      "ber_per_seed": [
+        0.08376039777483259,
+        0.08426775251116071,
+        0.08385740007672991
+      ],
+      "energy_mean": 1.2004337310791016,
+      "energy_variance": 0.8035776019096375,
+      "exceedance_counts": [
+        1655,
+        155
+      ],
+      "conditional_swd": 0.044023356633260846,
+      "conditional_floor": 0.041670648381114006
+    },
+    "generic128_fresh": {
+      "ber_mean": 0.11671683901832218,
+      "receiver_seed_sd": 0.000598913255778709,
+      "ber_per_seed": [
+        0.11700439453125,
+        0.11602837698800224,
+        0.11711774553571429
+      ],
+      "energy_mean": 0.8698716163635254,
+      "energy_variance": 0.1585645228624344,
+      "exceedance_counts": [
+        0,
+        0
+      ],
+      "conditional_swd": 0.13495738431811333,
+      "conditional_floor": 0.041670648381114006
+    },
+    "generic256_fresh": {
+      "ber_mean": 0.12585412888299852,
+      "receiver_seed_sd": 0.0006547678245197803,
+      "ber_per_seed": [
+        0.12650789533342635,
+        0.1258561270577567,
+        0.1251983642578125
+      ],
+      "energy_mean": 0.8919320702552795,
+      "energy_variance": 0.1429976373910904,
+      "exceedance_counts": [
+        0,
+        0
+      ],
+      "conditional_swd": 0.1287668151780963,
+      "conditional_floor": 0.041670648381114006
+    },
+    "multiplicative256_fresh": {
+      "ber_mean": 0.08723358880905878,
+      "receiver_seed_sd": 0.00021591316733138877,
+      "ber_per_seed": [
+        0.08741215297154017,
+        0.08699362618582589,
+        0.08729498726981026
+      ],
+      "energy_mean": 0.9897382259368896,
+      "energy_variance": 0.639380693435669,
+      "exceedance_counts": [
+        1051,
+        84
+      ],
+      "conditional_swd": 0.06904431292787194,
+      "conditional_floor": 0.041670648381114006
+    },
+    "generic256_bank1024": {
+      "ber_mean": 0.12513623918805802,
+      "receiver_seed_sd": 0.0004639205021033431,
+      "ber_per_seed": [
+        0.12566048758370535,
+        0.12477874755859375,
+        0.124969482421875
+      ],
+      "energy_mean": 0.8382893800735474,
+      "energy_variance": 0.14619235694408417,
+      "exceedance_counts": [
+        0,
+        0
+      ],
+      "conditional_swd": 0.14931082632392645,
+      "conditional_floor": 0.041670648381114006
+    },
+    "multiplicative256_bank1024": {
+      "ber_mean": 0.08711951119559151,
+      "receiver_seed_sd": 0.0004490483319534432,
+      "ber_per_seed": [
+        0.08724376133510045,
+        0.08749335152762276,
+        0.08662142072405134
+      ],
+      "energy_mean": 0.9814434051513672,
+      "energy_variance": 0.6202982068061829,
+      "exceedance_counts": [
+        999,
+        92
+      ],
+      "conditional_swd": 0.07109704217873514,
+      "conditional_floor": 0.041670648381114006
+    },
+    "structural_gaussian": {
+      "ber_mean": 0.0850203377859933,
+      "receiver_seed_sd": 0.000528165156992229,
+      "ber_per_seed": [
+        0.08503232683454241,
+        0.0855424063546317,
+        0.0844862801688058
+      ],
+      "energy_mean": 1.1996631622314453,
+      "energy_variance": 0.7077809572219849,
+      "exceedance_counts": [
+        1471,
+        133
+      ],
+      "conditional_swd": 0.04585904302075505,
+      "conditional_floor": 0.041670648381114006
+    },
+    "structural_mixture": {
+      "ber_mean": 0.08394913446335565,
+      "receiver_seed_sd": 0.00019160196856324806,
+      "ber_per_seed": [
+        0.08385957990373884,
+        0.0841691153390067,
+        0.08381870814732142
+      ],
+      "energy_mean": 1.206850528717041,
+      "energy_variance": 0.7979094982147217,
+      "exceedance_counts": [
+        1611,
+        163
+      ],
+      "conditional_swd": 0.04430205328390002,
+      "conditional_floor": 0.041670648381114006
+    }
+  },
+  "contrasts": {
+    "generic256_fresh minus generic128_fresh": {
+      "mean": 0.009137289864676343,
+      "per_receiver_seed": [
+        0.009503500802176351,
+        0.009827750069754462,
+        0.008080618722098212
+      ],
+      "receiver_seed_sd": 0.0009293545203792054
+    },
+    "multiplicative256_fresh minus generic256_fresh": {
+      "mean": -0.038620540073939745,
+      "per_receiver_seed": [
+        -0.03909574236188618,
+        -0.038862500871930813,
+        -0.03790337698800224
+      ],
+      "receiver_seed_sd": 0.0006319355719000972
+    },
+    "generic256_bank1024 minus generic256_fresh": {
+      "mean": -0.0007178896949404842,
+      "per_receiver_seed": [
+        -0.000847407749721002,
+        -0.0010773794991629504,
+        -0.0002288818359375
+      ],
+      "receiver_seed_sd": 0.0004388260088125582
+    },
+    "multiplicative256_bank1024 minus multiplicative256_fresh": {
+      "mean": -0.00011407761346725794,
+      "per_receiver_seed": [
+        -0.0001683916364397242,
+        0.000499725341796875,
+        -0.0006735665457589246
+      ],
+      "receiver_seed_sd": 0.0005885286511034556
+    }
+  },
+  "scope": "One generator seed; SD across receiver initializations, not generator-seed uncertainty"
+}

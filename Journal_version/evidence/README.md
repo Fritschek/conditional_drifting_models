@@ -1,5 +1,40 @@
 # Research evidence
 
+## Same-generator WGAN-GP, 14 October
+
+[Results](../ofdm_gp_results_20261014.md) and
+[compact records/curves](ofdm_gp_20261014/README.md) cover the completed
+clean/interference comparison. Both one/five-critic schedules and raw/EMA
+weights are retained. Validation-selected WGAN configurations fail the
+adequacy threshold; these are development findings, not a final loss-family
+ranking. Audits verify 225 physical-test rows, 45 validation rows and 49 local
+checkpoints. No weights are included in the portable exports. The separate
+phase-structured fast-model adapter has passing CPU/CUDA tests but no
+full-budget performance results yet.
+
+## Architecture/reuse screen, 13--14 October
+
+[Results](../ofdm_architecture_results_20261014.md) and
+[compact records/figures](ofdm_architecture_20261013/README.md) cover ten
+matched-budget neural generator runs and 45 paired receiver fits across clean
+and interference OFDM, including physical and structural controls. All 225
+physical curve points pass the source/checkpoint/statistics audits. The
+multiplicative architecture gives a large receiver-utility gain under the same
+K64 Sinkhorn recipe; latent-size and restricted-anchor controls are retained.
+This is one generator seed per arm, not a final multi-seed family comparison.
+No model weights are included in the compact records.
+
+## Structural controls and budget continuations, 13 October
+
+[Results](../ofdm_followup_results_20261013.md),
+[structural-control records](ofdm_structural_20261013/README.md), and
+[continuation records and figure](ofdm_budget_20261013/README.md) cover three
+observed-pair structural fits and the clean/interference 10k/20k/40k
+Sinkhorn/Flow trajectories. All runs and source/checkpoint/count audits
+completed. Each fitted model or endpoint has three paired receiver seeds.
+Structural controls recover physical-trained performance; the generic
+trajectories do not pass the predeclared adequacy gate. Weights remain local.
+
 ## Local application pilots, 13 October
 
 [Results](../application_local_results_20261013.md) and

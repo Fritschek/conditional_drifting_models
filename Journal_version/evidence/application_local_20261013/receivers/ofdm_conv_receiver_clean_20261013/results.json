@@ -1,0 +1,732 @@
+{
+  "manifest_sha256": "c638dc8168a756d2db78edc2c24ac28d489d4a48de61a5e99915b34115133f14",
+  "checkpoint_sha256": "2bb0046300ab79268b9527049a76b6c6f27224afa14347c194a5af8bc1fd0b12",
+  "train_seconds": 162.63620681565953,
+  "parameters": 25604,
+  "trace": [
+    {
+      "update": 100,
+      "loss": 0.48913636803627014,
+      "seconds": 3.378248377033742
+    },
+    {
+      "update": 200,
+      "loss": 0.3667103946208954,
+      "seconds": 6.658870060899062
+    },
+    {
+      "update": 300,
+      "loss": 0.30631232261657715,
+      "seconds": 9.952602365898201
+    },
+    {
+      "update": 400,
+      "loss": 0.3101302683353424,
+      "seconds": 13.217198597849347
+    },
+    {
+      "update": 500,
+      "loss": 0.30156055092811584,
+      "seconds": 16.49343455291819
+    },
+    {
+      "update": 600,
+      "loss": 0.2960732579231262,
+      "seconds": 19.76993192191003
+    },
+    {
+      "update": 700,
+      "loss": 0.34681129455566406,
+      "seconds": 23.03112172370311
+    },
+    {
+      "update": 800,
+      "loss": 0.3382904827594757,
+      "seconds": 26.32260081457207
+    },
+    {
+      "update": 900,
+      "loss": 0.29848918318748474,
+      "seconds": 29.596862979611615
+    },
+    {
+      "update": 1000,
+      "loss": 0.33072081208229065,
+      "seconds": 32.8479047397268
+    },
+    {
+      "update": 1100,
+      "loss": 0.2594546973705292,
+      "seconds": 36.08613917985349
+    },
+    {
+      "update": 1200,
+      "loss": 0.3074200749397278,
+      "seconds": 39.340997352876
+    },
+    {
+      "update": 1300,
+      "loss": 0.31906527280807495,
+      "seconds": 42.6608193408465
+    },
+    {
+      "update": 1400,
+      "loss": 0.2655288279056549,
+      "seconds": 45.93700447474839
+    },
+    {
+      "update": 1500,
+      "loss": 0.28565576672554016,
+      "seconds": 49.23039308577427
+    },
+    {
+      "update": 1600,
+      "loss": 0.2994876205921173,
+      "seconds": 52.60452856554184
+    },
+    {
+      "update": 1700,
+      "loss": 0.2875291407108307,
+      "seconds": 55.916514744545566
+    },
+    {
+      "update": 1800,
+      "loss": 0.25870364904403687,
+      "seconds": 59.317809917527484
+    },
+    {
+      "update": 1900,
+      "loss": 0.3157992959022522,
+      "seconds": 62.498062818543985
+    },
+    {
+      "update": 2000,
+      "loss": 0.29159027338027954,
+      "seconds": 65.70510795261362
+    },
+    {
+      "update": 2100,
+      "loss": 0.3021484911441803,
+      "seconds": 68.89646629581694
+    },
+    {
+      "update": 2200,
+      "loss": 0.24076995253562927,
+      "seconds": 72.1175042570394
+    },
+    {
+      "update": 2300,
+      "loss": 0.26935791969299316,
+      "seconds": 75.40465970186051
+    },
+    {
+      "update": 2400,
+      "loss": 0.3002517819404602,
+      "seconds": 78.71645803173305
+    },
+    {
+      "update": 2500,
+      "loss": 0.2903115749359131,
+      "seconds": 81.96801527193747
+    },
+    {
+      "update": 2600,
+      "loss": 0.30327191948890686,
+      "seconds": 85.27876526486943
+    },
+    {
+      "update": 2700,
+      "loss": 0.24778513610363007,
+      "seconds": 88.50242248285213
+    },
+    {
+      "update": 2800,
+      "loss": 0.2803124785423279,
+      "seconds": 91.75328643876128
+    },
+    {
+      "update": 2900,
+      "loss": 0.28432005643844604,
+      "seconds": 95.00105056280154
+    },
+    {
+      "update": 3000,
+      "loss": 0.27557530999183655,
+      "seconds": 98.2245539771975
+    },
+    {
+      "update": 3100,
+      "loss": 0.23285433650016785,
+      "seconds": 101.42073487112066
+    },
+    {
+      "update": 3200,
+      "loss": 0.24904309213161469,
+      "seconds": 104.66036158212228
+    },
+    {
+      "update": 3300,
+      "loss": 0.2844087481498718,
+      "seconds": 107.91765286098234
+    },
+    {
+      "update": 3400,
+      "loss": 0.2787338197231293,
+      "seconds": 111.1743535407877
+    },
+    {
+      "update": 3500,
+      "loss": 0.24261005222797394,
+      "seconds": 114.36370695498772
+    },
+    {
+      "update": 3600,
+      "loss": 0.2938957214355469,
+      "seconds": 117.8170360919903
+    },
+    {
+      "update": 3700,
+      "loss": 0.2781355679035187,
+      "seconds": 121.00511009295587
+    },
+    {
+      "update": 3800,
+      "loss": 0.283011794090271,
+      "seconds": 124.18850300600752
+    },
+    {
+      "update": 3900,
+      "loss": 0.28835293650627136,
+      "seconds": 127.35442802420584
+    },
+    {
+      "update": 4000,
+      "loss": 0.279344767332077,
+      "seconds": 130.53420648214524
+    },
+    {
+      "update": 4100,
+      "loss": 0.22383464872837067,
+      "seconds": 133.76944128010655
+    },
+    {
+      "update": 4200,
+      "loss": 0.2876344323158264,
+      "seconds": 136.95957500202348
+    },
+    {
+      "update": 4300,
+      "loss": 0.28612765669822693,
+      "seconds": 140.14786740101408
+    },
+    {
+      "update": 4400,
+      "loss": 0.2974661886692047,
+      "seconds": 143.35036692922586
+    },
+    {
+      "update": 4500,
+      "loss": 0.25842615962028503,
+      "seconds": 146.55298452218994
+    },
+    {
+      "update": 4600,
+      "loss": 0.29029208421707153,
+      "seconds": 149.76813075016253
+    },
+    {
+      "update": 4700,
+      "loss": 0.24966980516910553,
+      "seconds": 153.00359025617945
+    },
+    {
+      "update": 4800,
+      "loss": 0.27009883522987366,
+      "seconds": 156.20826322585344
+    },
+    {
+      "update": 4900,
+      "loss": 0.25175899267196655,
+      "seconds": 159.4287601946853
+    },
+    {
+      "update": 5000,
+      "loss": 0.23971204459667206,
+      "seconds": 162.63620681565953
+    }
+  ],
+  "curves": [
+    {
+      "esno_db": 0.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 16378,
+          "symbol_errors": 413095,
+          "bit_errors": 487904,
+          "squared_block_bit_errors": 17502354.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.4502378191266741,
+          "ber": 0.26588657924107145,
+          "bler": 0.9996337890625,
+          "ber_mc_se_blocks": 0.0009396510570800592,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 16378,
+          "symbol_errors": 413095,
+          "bit_errors": 487904,
+          "squared_block_bit_errors": 17502354.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.4502378191266741,
+          "ber": 0.26588657924107145,
+          "bler": 0.9996337890625,
+          "ber_mc_se_blocks": 0.0009396510570800592,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 5.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 15637,
+          "symbol_errors": 233105,
+          "bit_errors": 264983,
+          "squared_block_bit_errors": 6907387.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.2540642874581473,
+          "ber": 0.1444042750767299,
+          "bler": 0.95440673828125,
+          "ber_mc_se_blocks": 0.0008824098670362386,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 15637,
+          "symbol_errors": 233105,
+          "bit_errors": 264983,
+          "squared_block_bit_errors": 6907387.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.2540642874581473,
+          "ber": 0.1444042750767299,
+          "bler": 0.95440673828125,
+          "ber_mc_se_blocks": 0.0008824098670362386,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 10.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 11945,
+          "symbol_errors": 104338,
+          "bit_errors": 116496,
+          "squared_block_bit_errors": 2074570.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.11371939522879464,
+          "ber": 0.06348528180803571,
+          "bler": 0.72906494140625,
+          "ber_mc_se_blocks": 0.0006083822968995477,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 11945,
+          "symbol_errors": 104338,
+          "bit_errors": 116496,
+          "squared_block_bit_errors": 2074570.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.11371939522879464,
+          "ber": 0.06348528180803571,
+          "bler": 0.72906494140625,
+          "ber_mc_se_blocks": 0.0006083822968995477,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 15.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 7814,
+          "symbol_errors": 45259,
+          "bit_errors": 50457,
+          "squared_block_bit_errors": 593457.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.049328395298549106,
+          "ber": 0.02749688284737723,
+          "bler": 0.4769287109375,
+          "ber_mc_se_blocks": 0.000360699540375558,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 7814,
+          "symbol_errors": 45259,
+          "bit_errors": 50457,
+          "squared_block_bit_errors": 593457.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.049328395298549106,
+          "ber": 0.02749688284737723,
+          "bler": 0.4769287109375,
+          "ber_mc_se_blocks": 0.000360699540375558,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 20.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 5528,
+          "symbol_errors": 25424,
+          "bit_errors": 28576,
+          "squared_block_bit_errors": 252374.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.0277099609375,
+          "ber": 0.015572684151785714,
+          "bler": 0.33740234375,
+          "ber_mc_se_blocks": 0.00024525826912844765,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 5528,
+          "symbol_errors": 25424,
+          "bit_errors": 28576,
+          "squared_block_bit_errors": 252374.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.0277099609375,
+          "ber": 0.015572684151785714,
+          "bler": 0.33740234375,
+          "ber_mc_se_blocks": 0.00024525826912844765,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    }
+  ],
+  "conventional": [
+    {
+      "esno_db": 0.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 16365,
+          "symbol_errors": 394517,
+          "bit_errors": 463423,
+          "squared_block_bit_errors": 16125577.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.4299894060407366,
+          "ber": 0.2525454929896763,
+          "bler": 0.99884033203125,
+          "ber_mc_se_blocks": 0.0009466884664279245,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 16365,
+          "symbol_errors": 394517,
+          "bit_errors": 463423,
+          "squared_block_bit_errors": 16125577.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.4299894060407366,
+          "ber": 0.2525454929896763,
+          "bler": 0.99884033203125,
+          "ber_mc_se_blocks": 0.0009466884664279245,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 5.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 15553,
+          "symbol_errors": 228967,
+          "bit_errors": 260135,
+          "squared_block_bit_errors": 6723199.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.2495542253766741,
+          "ber": 0.14176232474190847,
+          "bler": 0.94927978515625,
+          "ber_mc_se_blocks": 0.0008775487376261378,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 15553,
+          "symbol_errors": 228967,
+          "bit_errors": 260135,
+          "squared_block_bit_errors": 6723199.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.2495542253766741,
+          "ber": 0.14176232474190847,
+          "bler": 0.94927978515625,
+          "ber_mc_se_blocks": 0.0008775487376261378,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 10.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 11972,
+          "symbol_errors": 106071,
+          "bit_errors": 118451,
+          "squared_block_bit_errors": 2120157.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.11560821533203125,
+          "ber": 0.06455067225864955,
+          "bler": 0.730712890625,
+          "ber_mc_se_blocks": 0.0006126515863731028,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 11972,
+          "symbol_errors": 106071,
+          "bit_errors": 118451,
+          "squared_block_bit_errors": 2120157.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.11560821533203125,
+          "ber": 0.06455067225864955,
+          "bler": 0.730712890625,
+          "ber_mc_se_blocks": 0.0006126515863731028,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 15.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 7703,
+          "symbol_errors": 42596,
+          "bit_errors": 47088,
+          "squared_block_bit_errors": 529190.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.04642595563616071,
+          "ber": 0.025660923549107144,
+          "bler": 0.47015380859375,
+          "ber_mc_se_blocks": 0.00034201497276435054,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 7703,
+          "symbol_errors": 42596,
+          "bit_errors": 47088,
+          "squared_block_bit_errors": 529190.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.04642595563616071,
+          "ber": 0.025660923549107144,
+          "bler": 0.47015380859375,
+          "ber_mc_se_blocks": 0.00034201497276435054,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    },
+    {
+      "esno_db": 20.0,
+      "groups": {
+        "all": {
+          "blocks": 16384,
+          "block_errors": 4667,
+          "symbol_errors": 16108,
+          "bit_errors": 17797,
+          "squared_block_bit_errors": 119861.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.017556326729910716,
+          "ber": 0.009698595319475447,
+          "bler": 0.28485107421875,
+          "ber_mc_se_blocks": 0.00017279106195073279,
+          "zero_block_error_upper95": null
+        },
+        "inactive": {
+          "blocks": 16384,
+          "block_errors": 4667,
+          "symbol_errors": 16108,
+          "bit_errors": 17797,
+          "squared_block_bit_errors": 119861.0,
+          "symbol_trials": 917504,
+          "bit_trials": 1835008,
+          "ser": 0.017556326729910716,
+          "ber": 0.009698595319475447,
+          "bler": 0.28485107421875,
+          "ber_mc_se_blocks": 0.00017279106195073279,
+          "zero_block_error_upper95": null
+        },
+        "active": {
+          "blocks": 0,
+          "block_errors": 0,
+          "symbol_errors": 0,
+          "bit_errors": 0,
+          "squared_block_bit_errors": 0.0,
+          "symbol_trials": 0,
+          "bit_trials": 0,
+          "ser": null,
+          "ber": null,
+          "bler": null,
+          "ber_mc_se_blocks": null,
+          "zero_block_error_upper95": null
+        }
+      }
+    }
+  ]
+}

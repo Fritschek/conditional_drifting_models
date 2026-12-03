@@ -1,0 +1,8 @@
+{
+  "ofdm_conv_receiver_clean_20261013/manifest.json": "c638dc8168a756d2db78edc2c24ac28d489d4a48de61a5e99915b34115133f14",
+  "ofdm_conv_receiver_clean_20261013/results.json": "f6be33163bb1be78efb059bdb8d7163478499f9c0c3218cb9b3916cbc4fa6e10",
+  "ofdm_conv_receiver_interference_20261013/manifest.json": "45fcdcb5d9081675739ca9ad15396cd93c0d3328dfcad7d62fbcc7c2df242752",
+  "ofdm_conv_receiver_interference_20261013/results.json": "2999b69ef492b27c0f485e6ee40ebdfcbafba22f180712af61136af5980a4630",
+  "ofdm_receiver_reference_cpu_20261013/clean/results.json": "3d564971e3adf030c4311757c14055c4f9802e0f329d504b360026006ef567ba",
+  "ofdm_receiver_reference_cpu_20261013/interference/results.json": "2e820256fe7cb5bb5caf68eab646e34c2ae230cb7292f222aa332899b216bc8e"
+}

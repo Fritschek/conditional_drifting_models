@@ -1,0 +1,163 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=30mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{qrcode}
+\input{common.tex}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\bodytext}{\fontsize{37}{46}\selectfont}
+\newcommand{\smalltext}{\fontsize{29}{37}\selectfont}
+\newcommand{\subheading}[1]{{\color{teal}\fontsize{44}{53}\selectfont\bfseries #1\par}\vspace{3mm}}
+\newcommand{\separator}{\par\vspace{8mm}{\color{hairline}\hrule height 1.3pt}\vspace{8mm}}
+\newcommand{\channelbrief}[3]{%
+  \begin{minipage}[t]{.235\linewidth}
+    \raggedright
+    {\color{teal}\bfseries #1}\par
+    #2\par
+    {\color{muted}#3}\par
+  \end{minipage}}
+\renewcommand{\swdspread}[2]{#1\,{\smalltext\color{muted}$\pm$\,#2}}
+
+\begin{document}
+\color{ink}\bodytext\raggedright
+{\color{teal}\fontsize{31}{39}\selectfont\bfseries IEEE GLOBECOM 2026 \hfill MACAU\par}
+\vspace{8mm}
+\begin{minipage}[c]{.81\linewidth}
+  \raggedright
+  {\fontsize{86}{91}\selectfont\bfseries \papertitle\par}
+  \vspace{7mm}
+  {\fontsize{39}{49}\selectfont\bfseries \paperauthors\par}
+  {\color{muted}\smalltext \affiliation\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{.16\linewidth}
+  \raggedleft
+  \href{\projecturl}{\qrcode[height=33mm]{https://github.com/Fritschek/conditional_drifting_models_public}}\par
+  {\color{teal}\smalltext\bfseries Code and demo\par}
+\end{minipage}
+\separator
+
+\begin{minipage}[c]{0.42\linewidth}
+  \subheading{One pass through the channel}
+  End-to-end radio design calls the channel repeatedly during training.
+  We use drifting to learn how the received distribution changes with the
+  transmit vector $x$. The simulator draws each received signal in one
+  differentiable pass.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.53\linewidth}
+  \resizebox{\linewidth}{!}{\samplingPaths}
+\end{minipage}
+\separator
+
+\subheading{Drifting learns in received-signal space}
+\begin{minipage}[c]{0.40\linewidth}
+  Attract each sample toward observed neighbors and repel it from
+  generated neighbors. Fit the generator to the detached targets.
+  \[
+    \drifttarget
+  \]
+  At inference, generate $\hat y=g_\theta(x,z)$ in one pass.
+  The conference kernel weights neighbors by transmit-vector distance
+  through the additional factor $k_x$.
+  \[
+    \productkernel
+  \]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}
+  {\centering\resizebox{!}{120mm}{\directDriftDiagram}\par}
+  \vspace{3mm}
+  {\color{muted}\smalltext Illustration at one transmitted input.
+  The arrows show the update in received-signal space.\par}
+\end{minipage}
+\separator
+
+\subheading{Distribution fidelity across four channels}
+{\smalltext
+  \channelbrief{AWGN}{Additive Gaussian noise}{$7$ real dimensions}\hfill
+  \channelbrief{Rayleigh}{Independent fading amplitudes and noise}{$7$ real dimensions}\hfill
+  \channelbrief{SSPA}{Memoryless amplifier saturation and noise}{$4$ I/Q pairs}\hfill
+  \channelbrief{OptFib}{Phase rotation and noise in a fiber proxy}{$1$ I/Q pair}\par}
+\vspace{8mm}
+
+{\fontsize{36}{44}\selectfont\bfseries Drifting leads the tested one-shot models on output SWD\par}
+{\color{muted}\smalltext Selected conference rows for sliced Wasserstein distance
+in received-signal space. Mean $\pm$ standard deviation over ten seeds.\par}
+\vspace{3mm}
+{\fontsize{32}{38}\selectfont\renewcommand{\arraystretch}{1.04}\swdConferenceTable\par}
+\vspace{5mm}
+
+\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+  \vspace{4mm}
+  \hspace{6mm}\begin{minipage}[c]{0.26\linewidth}
+    {\color{blue}\fontsize{36}{44}\selectfont\bfseries Milliseconds\par}
+    {\smalltext Diffusion: repeated denoising\par}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.35\linewidth}
+    {\color{teal}\fontsize{36}{44}\selectfont\bfseries Hundreds of microseconds\par}
+    {\smalltext Drifting and WGAN: one generator pass\par}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.30\linewidth}
+    {\smalltext\bfseries Sampling speed\par}
+    {\smalltext\color{muted}\batchtimingcontext\par}
+  \end{minipage}\hspace{6mm}\par
+  \vspace{4mm}
+\end{minipage}}
+\separator
+
+\subheading{Can we train a code on a learned channel?}
+\begin{minipage}[c]{0.40\linewidth}
+  \serplot
+\end{minipage}\hfill
+\begin{minipage}[c]{0.53\linewidth}
+  Train a $(4,7)$ autoencoder through each channel model.
+  Evaluate symbol error rate (SER) on AWGN.
+  \vspace{5mm}\par
+  {\color{teal}\fontsize{46}{56}\selectfont\bfseries
+    $1.60\times10^{-2}\ \to\ 7.55\times10^{-3}$\par}
+  {\color{muted}\smalltext SER at $E_b/N_0=5$ dB, standard drifting
+  to drifting with the input-aware kernel. The plot shows seed~7.\par}
+  \vspace{5mm}
+  At $8$ dB the same comparison is $3.50\times10^{-4}$ to $7.00\times10^{-5}$.
+  Diffusion and WGAN remain closest to analytic-channel training.
+  \vspace{4mm}\par
+  SWD measures how well the received clouds match. SER measures how well
+  a particular encoder and decoder work on the physical channel.
+\end{minipage}
+\separator
+
+\subheading{What does Sinkhorn add?}
+{\smalltext
+  During training, Sinkhorn matches output clouds separately for each input.
+  Sampling still takes one pass. On four-symbol TDL blocks, output
+  SWD goes from $0.0413$ with standard kernel drifting and $0.0289$ with the
+  input-aware kernel to $0.0118$ with Sinkhorn ($0.0248$ for DDIM-100).
+  Multipath taps are shared within each block and redrawn for the next.
+  In a later three-seed SSPA study, the normalized 64-sample recipe stayed
+  stable through 390,720 updates and reached conditional SWD $0.0201$
+  (analytic-versus-analytic reference $0.0184$).\par}
+\vspace{5mm}
+
+\subheading{Open problems beyond the benchmark}
+{\smalltext
+  \begin{minipage}[t]{.31\linewidth}
+    {\color{blue}\textbf{Fading across blocks}}\par
+    Model fading evolution between blocks with Doppler and temporal correlation.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.31\linewidth}
+    {\color{orange!65!black}\textbf{Amplifier memory}}\par
+    Extend memoryless saturation to distortion that depends on past inputs.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.31\linewidth}
+    {\color{teal}\textbf{Structured MIMO and OFDM}}\par
+    Preserve correlations across antennas and tones.
+  \end{minipage}\par}
+\vspace{5mm}{\color{hairline}\hrule height 1.3pt}\vspace{5mm}
+
+{\smalltext\color{muted}
+ \textbf{References}\enspace \driftingref{}
+ \channelpreprint.\par
+ \textbf{Funding}\enspace BMFTR 6G-life (16KIS2413K) and DFG CeTI
+ (EXC 2050/2, project 390696704).\par}
+\end{document}

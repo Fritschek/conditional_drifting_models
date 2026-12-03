@@ -1,9 +1,47 @@
 # Local development readiness
 
+**Current comparison status, 14 October:** the
+[same-generator WGAN-GP development panel](ofdm_gp_results_20261014.md) is
+complete and audited in both conditions. Its selected WGAN endpoints fail
+adequacy, so additional baseline development is required. The
+[phase-structured Sinkhorn/flow/DDIM/consistency adapter](ofdm_phase_structure_20261014.md)
+passes six CPU/CUDA tests, including an unclipped iterative teacher sampler.
+Full performance runs for that panel are still pending. All twenty focused
+OFDM tests pass locally. The cluster preflight was extended without running
+jobs or installing dependencies. No simulation remains running.
+
+**Latest, 14 October:** the [architecture/reuse screen](ofdm_architecture_results_20261014.md)
+is complete. The multiplicative Sinkhorn generator approaches physical-trained
+receiver utility in both OFDM conditions at the same observed-output budget
+and near-matched capacity. Increasing latent size alone does not help. The
+1024-anchor reuse test has little effect on the multiplicative result. One
+generator seed is insufficient for a final ranking, and fitted structural
+controls remain stronger. Next compare competitors with comparable priors,
+confirm unused generator seeds, and test bounded transmitter optimization.
+No simulation is running. The HPC preflight includes the new architecture
+checks, without submitting a campaign or changing dependencies.
+
+**Earlier follow-up:** the assessment's structural controls and 10k/20k/40k continuations
+are [complete and audited](ofdm_followup_results_20261013.md). Structural
+controls pass the receiver gate; neither generic family passes in either
+condition, even at 40k. Paired block statistics and fuller energy measurements
+are implemented. These findings motivated the now-completed
+controlled architecture/input-anchor intervention. The chronological preparation below is
+retained; its assessment queue has now been executed except the secondary
+SSPA WGAN and learned-constellation tasks.
+
 This follows the [13 October assessment](coverage_followup_assessment_20261013.md)
 and the accepted OFDM plus intermittent-interference recommendation. The
 [new frozen protocol](application_local_protocol_20261013.md) defines the runs.
 The historical calibration and coverage results are preserved.
+
+The subsequent [independent application assessment](application_local_assessment_20261013.md)
+now governs the next steps. Its portable audit was reproduced on the execution
+host: 97 curve points, 108 SSPA paired comparisons and 47 source/protocol hashes
+pass. This check did not rerun training or overwrite the independent audit.
+The earlier receiver exports were present locally but hidden from Git by a
+nested `results/` directory. Byte-identical JSON copies now sit directly under
+`evidence/application_local_20261013/receivers/`, with checksums and no weights.
 
 ## Implemented and verified
 
@@ -71,26 +109,44 @@ local ignored artifacts and must be transferred or fetched at their pinned
 commits before running. No HPC job was submitted and no final multi-seed
 campaign has been declared ready.
 
-## Next bounded decisions
+## Assessment queue and remaining decisions
 
 1. Keep the calibration and input law fixed. Do not repeat the completed
    coverage replication or relabel historical records in place.
-2. Validate the SSPA WGAN on development data with a small predeclared schedule
-   comparison; retain all outcomes. Use the saved-codebook check to distinguish
-   receiver mismatch from poor physical codeword separation. Replication of
-   healthy methods belongs in the later cluster campaign.
-3. For OFDM, test a learned stationary fading covariance with the known
-   multiplicative input structure, rather than predicting a fresh dense
-   Cholesky factor from each complete block. Estimate covariance/noise from
-   training observations; do not pass hidden taps or the true PDP as learned
-   parameters. A two-noise-state mixture can share this learned covariance.
-   Label this explicitly as a structural baseline, separately from the
-   capacity-matched generic neural comparison. The known-covariance receiver
-   remains a conventional reference, not a learned baseline.
-4. Predeclare a small budget trajectory for the structured generators and
-   apply the same validation/checkpoint rule to every family. Then run the
-   learned-constellation performance pilot, including metrics at its learned
-   waveform. Current fixed-QPSK anchor metrics do not cover that last test.
+2. Repair measurement exports in a new evaluation version: paired block-error
+   products or per-block counts, energy means/variances/quantiles, per-anchor
+   metrics and generator learning traces. Preserve the current records.
+   Sinkhorn has only one of 4096 samples above the physical 90th-percentile
+   energy threshold in each OFDM condition. Covariance/floor ratios near one
+   are not acceptance criteria. Check pilot-marginal and QPSK de-rotation
+   invariance as distributional properties, not sample-Jacobian constraints.
+3. Fit the OFDM structural controls first: a shared learned complex covariance
+   factor with multiplicative input structure and positive learned observation
+   noise. Use a two-noise-state model with ordered variances and learned
+   activity probability for interference. Do not supply true covariance,
+   taps or activity labels to fitting. Toeplitz structure is optional, not
+   required for this first control. Report the smaller parameter count
+   honestly. The existing dense heads have an exact representation obstruction
+   on the continuous input component (69/68 hidden coordinates for 112 free
+   inputs); longer training alone cannot remove it. This proof does not give
+   a quantitative BER lower bound or apply directly to the finite QPSK set.
+4. Declare a 10k/20k/40k continuation for Sinkhorn and Flow at seed 9401 in both
+   conditions, batch 256, retaining K64 and Flow-32. Preserve the existing
+   10k endpoint through an explicit child protocol, not edited checkpoint
+   identities. Fix validation streams, receiver seeds, the primary 10 dB
+   endpoint and a common selection rule before running. Record oracle outputs,
+   distinct anchors and actual training time: equal output budgets currently
+   give Sinkhorn 40k anchors at 10k updates versus 2.56m for Flow. Test whether
+   energy tails and receiver transfer improve together before replication.
+
+The bounded common-input SSPA WGAN adequacy check remains secondary, including
+raw versus EMA weights and counted critic steps. Exact physical decoding of
+saved codebooks is already complete and should not be repeated as missing work.
+Full learned-constellation performance follows the receiver gate, with metrics
+at the learned waveform. The present receiver-only OFDM gap cannot be assigned
+to input-gradient error, because those updates never differentiate with respect
+to the transmitted input. The assessment's posterior-risk bound is useful for
+structural models; it is not yet a score for arbitrary implicit generators.
 
 Only after these gates should we freeze the multi-seed campaign, uncertainty
 calculation and task packing (at most 32 array tasks). Passing a smoke test or

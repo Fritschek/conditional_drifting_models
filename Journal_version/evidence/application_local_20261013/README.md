@@ -12,6 +12,13 @@ These are development results, not final multi-seed rankings.
 - `receivers/`: preliminary CPU physical-channel receiver comparisons. The
   plain MLP was tested before choosing the frequency-structured receiver.
 
+The preliminary receiver JSON files are now exported without a nested
+`results/` directory, which had matched the repository's ignore rule and
+prevented their inclusion in the previous Git handoff. The six exported files
+are byte-identical to the local originals and listed in `receivers/checksums.json`.
+No weights are included. The independent assessment's missing-export observation
+describes the earlier checkout and is retained as part of that audit history.
+
 Main suite folders contain manifests, results, reports, local audit records
 and SHA-256 checksums. Audits include execution-host checkpoint verification;
 weights remain in ignored `results/` and are not included in this export.

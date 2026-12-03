@@ -1,5 +1,37 @@
 # Cluster work specification
 
+**Current comparison status, 14 October:** the
+[same-generator WGAN-GP panel](ofdm_gp_results_20261014.md) is complete, but
+its selected endpoints fail adequacy in both conditions. The
+[shared phase-structure adapter](ofdm_phase_structure_20261014.md) for modern
+fast baselines is implemented and tested, including teacher sampling; its
+performance panel is still pending. Do not freeze the full campaign until
+those comparisons and adequacy gates are resolved. Twenty local CPU/CUDA tests
+pass. The preflight now includes WGAN-GP and phase tests and WGAN smoke/resume/
+audit; it has not been run on the cluster and performs no package upgrades.
+
+**Latest, 14 October:** the [local architecture/reuse screen](ofdm_architecture_results_20261014.md)
+is complete and audited. The multiplicative neural Sinkhorn generator passes
+the preliminary receiver BER gate in both conditions; the matched-latent
+generic models do not. Structural likelihood controls remain stronger.
+Do not treat this as a loss-family win: competing neural methods need comparable
+structural information. Fresh generator seeds and bounded learned-constellation
+utility remain pending. The preflight now includes architecture tests and
+smoke/resume/audit but has not been submitted. No simulation remains running.
+
+**Latest execution follow-up, 13 October:** the
+[structural controls and bounded continuations](ofdm_followup_results_20261013.md)
+are complete. Paired OFDM block statistics and fuller energy/anchor exports
+are implemented. Both structural controls recover receiver utility, but no
+Sinkhorn/Flow 10k/20k/40k endpoint passes the predeclared adequacy gate in either
+condition. Do not submit the historical confirmation matrix as the next action.
+The subsequent architecture/input-anchor intervention is completed above.
+The updated GPU preflight includes structural and exact-
+continuation tests; it remains an unsubmitted environment check, not a final
+scientific campaign. Current runs use one generator trajectory per family and
+condition, with three paired receiver seeds per endpoint. No simulation remains
+running. Historical pending queues below are superseded where completed here.
+
 **Latest independent application assessment, 13 October:** calibration, common
 input laws and both structured OFDM pilots are now implemented and completed.
 Read the [current analysis and bounded handover](application_local_assessment_20261013.md#7-concrete-next-handover)
