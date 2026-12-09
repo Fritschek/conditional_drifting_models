@@ -3,6 +3,9 @@
 *Conditional Drifting Models for Learned Channel Simulation*  
 Rick Fritschek and Rafael F. Schaefer, TU Dresden
 
+- `slides_v2.pdf` keeps the original widescreen poster, TU Dresden theme,
+  and navigation. The last two pages expand the kernel and condition-wise
+  Sinkhorn updates. Build from this folder with `latexmk -pdf slides_v2.tex`.
 - `slides.pdf` is the 16:9 presentation for the interactive session. It opens
   on a three-column overview. Click a section to open the method, results
   or outlook. **Sinkhorn example** opens the fixed-input SSPA plot.
@@ -21,7 +24,7 @@ The outlook comes from the Berlin 6G talk in
 
 ## On site
 
-Bring a laptop with `slides.pdf` loaded locally and an HDMI adapter if needed.
+Bring a laptop with `slides_v2.pdf` loaded locally and an HDMI adapter if needed.
 Run the deck full screen with the overview as the default. Every slide shows
 the full paper title, both authors and their shared TU Dresden affiliation.
 Check in with the session chair in the Exhibit Area at least 15 minutes before

@@ -1,0 +1,415 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{qrcode}
+\input{common.tex}
+\definecolor{tudblue}{RGB}{25,68,109}
+\definecolor{tudsection}{RGB}{51,146,190}
+\definecolor{tudband}{RGB}{0,119,174}
+\definecolor{driftchange}{RGB}{168,35,43}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=tudblue}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{tud masthead}{fg=white,bg=tudblue}
+\setbeamercolor{tud affiliation}{fg=white,bg=tudband}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\title{Conditional Drifting Models for Learned Channel Simulation}
+\author{\paperauthors}
+\hypersetup{pdfview=Fit}
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{tud masthead}
+    \vbox to 7.5mm{\vfil\hbox to \paperwidth{%
+      \hspace{9mm}\makebox[24mm][l]{%
+        \raisebox{-.5\height}{\includegraphics[height=5.1mm]{logo-tud-white.pdf}}}%
+      \hfill
+      \ifnum\insertframenumber=1\relax
+        \raisebox{-.5\height}{\scriptsize\bfseries IEEE GLOBECOM 2026}%
+      \else
+        \raisebox{-.5\height}{\shortstack[c]{%
+          {\fontsize{6}{7}\selectfont\bfseries IEEE GLOBECOM 2026}\\
+          {\fontsize{8.5}{9.5}\selectfont\bfseries\inserttitle}}}%
+      \fi
+      \hfill
+      \makebox[24mm][r]{%
+        \raisebox{-.5\height}{\includegraphics[height=6.9mm]{logo-itml-tnt.pdf}}}%
+      \hspace{9mm}}\vfil}
+  \end{beamercolorbox}
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.15mm,dp=.85mm,center]{tud affiliation}
+    \fontsize{5.8}{6.6}\selectfont
+    \ifnum\insertframenumber>1\relax
+      \textbf{\paperauthors}\enspace$\vert$\enspace
+    \fi
+    \affiliation
+  \end{beamercolorbox}}
+\setbeamertemplate{frametitle}{%
+  \vspace{1.8mm}\noindent\usebeamerfont{frametitle}%
+  \usebeamercolor[fg]{frametitle}\insertframetitle\par\vspace{.8mm}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.1mm,dp=1.6mm]{tud masthead}
+  \hbox to \paperwidth{\hspace{9mm}\scriptsize\color{white}%
+    \ifnum\insertframenumber=1\relax
+      \hyperlink{sinkhorn-example}{Sinkhorn example\enspace$\rightarrow$}%
+      \hfill
+      \hyperlink{mathintro}{Model in equations\enspace$\rightarrow$}%
+      \hfill
+      \hyperlink{method}{{\bfseries Start walkthrough\enspace$\rightarrow$}}%
+    \else
+      \hyperlink{overview}{{\bfseries$\leftarrow$\enspace Poster}}\hfill
+      \ifnum\insertframenumber>\insertmainframenumber\relax
+        \ifnum\insertframenumber=\inserttotalframenumber\relax
+          \hyperlink{mathintro}{$\leftarrow$\enspace Model in equations}\quad
+        \else
+          \hyperlink{method}{$\leftarrow$\enspace Method overview}\quad
+          \hyperlink{sinkhornmath}{\textbf{Sinkhorn equations}\enspace$\rightarrow$}\quad
+        \fi
+      \else
+        \hyperlinkslideprev{$\leftarrow$\enspace Previous}\quad
+        \ifnum\insertframenumber<\insertmainframenumber\relax
+          \hyperlinkslidenext{{\bfseries Next\enspace$\rightarrow$}}\quad
+        \fi
+      \fi
+      \insertframenumber/\inserttotalframenumber
+    \fi
+    \hspace{9mm}}
+  \end{beamercolorbox}}
+
+\newsavebox{\posterSectionBox}
+\newcommand{\posterSection}[3]{%
+  \begingroup\setlength{\fboxsep}{.65mm}%
+  \begin{lrbox}{\posterSectionBox}
+    \begin{minipage}[t]{\linewidth}
+      \raggedright
+      \colorbox{tudsection}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{%
+        \footnotesize\bfseries\color{white}#2\hfill$\rightarrow$}}\par
+      \vspace{1mm}
+      {\fontsize{6.6}{8}\selectfont #3\par}
+    \end{minipage}%
+  \end{lrbox}%
+  \hyperlink{#1}{\usebox{\posterSectionBox}}\par\endgroup}
+
+\newcommand{\serPoints}{%
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+    \toprule
+    $E_b/N_0$ & Standard & Input-aware \\
+    \midrule
+    $5$ dB & $1.60\times10^{-2}$ & $7.55\times10^{-3}$ \\
+    $8$ dB & $3.50\times10^{-4}$ & $7.00\times10^{-5}$ \\
+    \bottomrule
+  \end{tabular*}}
+
+\begin{document}
+\begin{frame}[label=overview,t]
+  \vspace{1mm}
+  \begin{columns}[c,onlytextwidth]
+    \column{.83\linewidth}
+      {\fontsize{11.4}{12.5}\selectfont\bfseries\color{tudblue} \inserttitle\par}
+      \vspace{.8mm}
+      {\scriptsize\paperauthors\par}
+    \column{.14\linewidth}
+      \centering
+      \href{\projecturl}{\qrcode[height=6.5mm]{https://github.com/Fritschek/conditional_drifting_models_public}}\par
+      {\fontsize{6}{7}\selectfont\color{tudblue}Code and demo}
+  \end{columns}
+  \vspace{2mm}
+
+  \begin{columns}[T,onlytextwidth]
+    \column{.30\linewidth}
+      \posterSection{method}{One-shot drifting}{%
+        A differentiable map $(x,z)\xrightarrow{g_\theta}\hat y$
+        draws each received sample in one pass.\par
+        \vspace{.8mm}
+        \resizebox{\linewidth}{!}{\directDriftDiagram}\par
+        \vspace{.7mm}
+        Fit targets shifted by attraction to data and repulsion
+        from generated samples. The conference kernel weights neighbors
+        by transmit-vector distance.
+      }
+      \vspace{1.5mm}
+      \posterSection{followup}{Sinkhorn follow-up}{%
+        Fixed-input transport on short multipath blocks (TDL) and
+        memoryless amplifier saturation (SSPA).
+      }
+
+    \column{.38\linewidth}
+      \posterSection{benchmark}{Distribution fidelity}{%
+        Output SWD, mean over ten training seeds\par
+        \vspace{.6mm}
+        {\setlength{\tabcolsep}{1pt}\swdnumbers\par}
+        \vspace{.6mm}
+        Drifting leads the one-shot models on these channels.
+        Diffusion gives the lowest SWD overall.
+      }
+      \vspace{1.5mm}
+      \posterSection{benchmark}{Sampling speed}{%
+        {\bfseries Milliseconds $\to$ hundreds of microseconds}\par
+        Same GPU batch. Diffusion denoises repeatedly. Drifting generates
+        the batch in one pass.
+      }
+
+    \column{.29\linewidth}
+      \posterSection{coding}{AWGN coding}{%
+        {\centering\includegraphics[width=\linewidth,height=17.5mm,keepaspectratio]{awgn_ser_symbolic_direct_compare.pdf}\par}
+        \textbf{Symbol error rate}\par
+        {\setlength{\tabcolsep}{1pt}\serPoints\par}
+        \vspace{.6mm}
+        $(4,7)$ autoencoder evaluated on analytic AWGN (seed 7).
+      }
+      \vspace{1.5mm}
+      \posterSection{outlook}{Open problems}{%
+        Fading across blocks, amplifier memory, and larger MIMO and OFDM blocks.
+      }
+  \end{columns}
+\end{frame}
+
+\begin{frame}[label=method]{Drifting learns a one-shot channel simulator}
+  \centerline{\resizebox{!}{27mm}{\directDriftDiagram}}
+  \vspace{1mm}
+  {\scriptsize\color{muted}Illustration at one transmit vector. Arrows show a training update in received-signal space.\par}
+  \vspace{1mm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\linewidth}
+    {\bfseries Attract and repel}\par
+    \vspace{1mm}
+    {\small Pull toward observed outputs, push away from generated neighbors,
+    then fit the shifted targets.}\par
+    \column{.49\linewidth}
+    {\bfseries Weight nearby inputs more}\par
+    \vspace{1mm}
+    {\small The input-aware kernel gives nearby transmit vectors more
+    influence when computing the drift.}\par
+  \end{columns}
+  \vspace{2mm}
+  {\scriptsize\color{muted}Drifting framework: \driftingref\hfill
+  \textcolor{tudblue}{\hyperlink{mathintro}{\textbf{Model in equations}\enspace$\rightarrow$}}}
+\end{frame}
+
+\begin{frame}[label=benchmark]{How good is the simulator?}
+  \noindent{\footnotesize Output-space sliced Wasserstein distance (SWD), mean $\pm$ SD over ten training seeds.\par}
+  \vspace{1.2mm}
+  {\fontsize{7.5}{8.5}\selectfont\renewcommand{\arraystretch}{1.02}\swdConferenceTable\par}
+  \vspace{1.1mm}
+  {\scriptsize\color{muted}OptFib is a simplified optical-fiber proxy.\par}
+  \vspace{2mm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.47\linewidth}
+    {\large\bfseries\color{blue}Milliseconds}\par
+    {\small DDPM and DDIM: repeated denoising}
+    \column{.47\linewidth}
+    {\large\bfseries\color{teal}Hundreds of microseconds}\par
+    {\small Drifting and WGAN: one generator pass}
+  \end{columns}
+  \vspace{1mm}
+  {\scriptsize\color{muted}\batchtimingcontext}
+\end{frame}
+
+\begin{frame}[label=coding]{Can we train a code on a learned channel?}
+  \begin{columns}[c,onlytextwidth]
+    \column{.56\linewidth}
+    \serplot
+    \column{.42\linewidth}
+    {\small Train a $(4,7)$ autoencoder through each model and evaluate on AWGN.}\par
+    \vspace{2.5mm}
+    {\footnotesize\textbf{Symbol error rate (seed 7)}\par\smallskip\serPoints\par}
+    \vspace{2.5mm}
+    {\small The input-aware kernel lowers SER at both operating points.}\par
+    \vspace{1.5mm}
+    {\small Diffusion and WGAN remain closest to analytic-channel training.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[label=followup]{What does Sinkhorn add?}
+  \noindent{\small Kernel drifting weights nearby samples. Sinkhorn matches
+  output clouds separately for each transmit vector, with a fixed share of
+  mass per sample. Sampling still takes one pass.\par}
+  \vspace{2.5mm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\linewidth}
+    {\bfseries TDL with four-symbol blocks}\par
+    \vspace{.8mm}
+    {\footnotesize Mean output SWD\par\smallskip
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+      \toprule
+      Standard kernel drifting & 0.0413 \\
+      Input-aware kernel drifting & 0.0289 \\
+      Condition-wise Sinkhorn & \textbf{0.0118} \\
+      DDIM-100 reference & 0.0248 \\
+      \bottomrule
+    \end{tabular*}\par}
+    \vspace{1.5mm}
+    {\scriptsize\color{muted}Four complex symbols share taps, redrawn per block.
+    Drifting rows use 100 seeds each. DDIM uses saved checkpoints.\par}
+    \column{.48\linewidth}
+    {\bfseries SSPA with memoryless saturation}\par
+    \vspace{.8mm}
+    {\footnotesize At 390,720 updates\par\smallskip
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+      \toprule
+      Method & Stable & Cond. SWD \\
+      \midrule
+      Original $K=4$ & 0/3 & 1.2772 \\
+      Same recipe, $K=64$ & 3/3 & 0.0209 \\
+      Normalized, $K=64$ & 3/3 & 0.0201 \\
+      Analytic vs. analytic & -- & 0.0184 \\
+      \bottomrule
+    \end{tabular*}\par}
+    \vspace{1.5mm}
+    {\scriptsize\color{muted}$K$ is the cloud size per input. Training sample counts per update were matched.\par}
+  \end{columns}
+  \vspace{2.8mm}
+  {\scriptsize\color{muted}\channelpreprint.\enspace
+  \href{https://arxiv.org/abs/2605.11755}{Han et al., W-Flow, Eq.~(36)}.\hfill
+  \textcolor{tudblue}{\hyperlink{sinkhornmath}{\textbf{Sinkhorn equations}\enspace$\rightarrow$}}\par}
+\end{frame}
+
+\begin{frame}[label=sinkhorn-example]{Joint vs. condition-wise Sinkhorn at one input}
+  \noindent{\small Same SSPA transmit vector for both simulators. Each panel shows 512 draws in the first I/Q plane.\par}
+  \vspace{2mm}
+  \centerline{\includegraphics[width=.94\linewidth,trim=0bp 329bp 0bp 0bp,clip]{sspa_fixed_input_clouds.pdf}}
+  \vspace{1.5mm}
+  {\small \textbf{Joint} transport can pair outputs across transmit vectors during training.
+  \textbf{Condition-wise} transport pairs outputs at the same input and here better matches the analytic cloud (gray).\par}
+  \vspace{1.2mm}
+  {\scriptsize\color{muted}One selected input from \channelpreprint, Fig.~1.\par}
+\end{frame}
+
+\begin{frame}[label=outlook]{Open problems beyond the benchmark}
+  \begin{columns}[T,onlytextwidth]
+    \column{.31\linewidth}
+    \centering
+    {\color{blue}\bfseries Fading across blocks}\par
+    \parbox[c][28mm][c]{\linewidth}{\centering
+      \begin{tikzpicture}[x=8mm,y=7mm,>=Stealth]
+        \draw[->,muted] (0,0) -- (3.55,0) node[below] {$t$};
+        \draw[->,muted] (0,-1) -- (0,1.15) node[left] {$h_t$};
+        \draw[blue,very thick,smooth] plot coordinates
+          {(.04,.15)(.45,.60)(.90,.48)(1.35,-.15)(1.80,-.72)(2.25,-.45)(2.70,.25)(3.20,.72)};
+        \draw[blue!45,dashed] (1.15,-.9) -- (1.15,.95);
+        \draw[blue!45,dashed] (2.35,-.9) -- (2.35,.95);
+      \end{tikzpicture}}\par
+    {\small TDL couples symbols within a block. Add Doppler and correlation
+    across blocks.}
+    \column{.31\linewidth}
+    \centering
+    {\color{orange!65!black}\bfseries Amplifier memory}\par
+    \parbox[c][28mm][c]{\linewidth}{\centering
+      \begin{tikzpicture}[>=Stealth]
+        \node (tx) at (-1.55,.3) {$x_t$};
+        \node[draw=orange!65!black,fill=orange!9,rounded corners=2pt,minimum width=15mm,minimum height=8mm] (pa) at (0,.3) {PA};
+        \node (rx) at (1.55,.3) {$y_t$};
+        \node[font=\scriptsize,text=orange!65!black] (history) at (0,-.95) {Past inputs};
+        \draw[->,semithick] (tx) -- (pa);
+        \draw[->,semithick] (pa) -- (rx);
+        \draw[->,semithick,orange!65!black] (history) -- (pa);
+      \end{tikzpicture}}\par
+    {\small SSPA saturates symbols independently. Add distortion that depends
+    on past inputs.}
+    \column{.31\linewidth}
+    \centering
+    {\color{teal}\bfseries Structured channels}\par
+    \parbox[c][28mm][c]{\linewidth}{\centering
+      \begin{tikzpicture}
+        \node[draw=teal,fill=teal!7,rounded corners=2pt,minimum width=7mm,minimum height=13mm] (matrix) at (0,0) {$\mathbf H$};
+        \foreach \height in {-.52,0,.52}{
+          \draw[orange!65] (-1.23,\height) -- (matrix.west);
+          \fill[orange!65!black] (-1.25,\height) circle (2pt);
+        }
+        \foreach \height in {-.75,-.25,.25,.75}{
+          \draw[teal!55] (matrix.east) -- (1.23,\height);
+          \fill[teal] (1.25,\height) circle (2pt);
+        }
+        \node[font=\scriptsize,text=muted] at (-1.25,-1.02) {TX array};
+        \node[font=\scriptsize,text=muted] at (1.25,-1.02) {RX array};
+      \end{tikzpicture}}\par
+    {\small Preserve joint behavior across antennas or subcarriers in MIMO and OFDM.}
+  \end{columns}
+\end{frame}
+
+\appendix
+
+% Typography for the longer derivations in the appendix.
+\newcommand{\smallbody}{\fontsize{8.3}{10.2}\selectfont}
+\newcommand{\fine}{\fontsize{7.1}{8.55}\selectfont\color{muted}}
+\newcommand{\sectionline}[1]{{\fontsize{9.5}{11}\selectfont\bfseries #1\par}\vspace{.65mm}}
+\newcommand{\mathblock}[1]{\noindent\begin{minipage}{\linewidth}#1\end{minipage}\par}
+\newcommand{\mathstage}[2]{%
+  \noindent\begin{minipage}[c]{.24\linewidth}\smallbody\bfseries #1\end{minipage}%
+  \hfill\begin{minipage}[c]{.75\linewidth}#2\end{minipage}\par}
+\newcommand{\OT}{\operatorname{OT}_\varepsilon}
+\newcommand{\sg}{\operatorname{stopgrad}}
+\newcommand{\wflowref}{\href{https://arxiv.org/html/2605.11755v1\#S3.SS2}{Han et al., W-Flow, Eqs.~(8)--(13)}}
+\newcommand{\lossref}{\href{https://arxiv.org/html/2602.04770v3\#S3.SS2}{Deng et al., Eq.~(6)}}
+\newcommand{\regressionloss}[3]{%
+  \mathblock{\centering\fontsize{11}{13}\selectfont
+  $#1=\frac{1}{|G|}\sum_i
+  \Bigl\|\underbrace{g_\theta(#2,z_i)}_{\text{prediction}}
+  -\underbrace{\sg\!\bigl(g_i+\eta\,\textcolor{tudblue}{#3}\bigr)}_{\text{frozen drifted target}}\Bigr\|_2^2.$\par}}
+
+\begin{frame}[t,label=mathintro]
+  \frametitle{Kernel drifting moves the training target}
+  {\smallbody Observed pairs $b_j=(x_j^+,y_j)$ and generated pairs $a_i=(x_i,g_i)$, where $g_i=g_\theta(x_i,z_i)$ and $z_i\sim\mathcal N(0,I)$.\par}
+  \vspace{1.5mm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.491\textwidth}
+      \sectionline{1. Normalize the neighbor weights}
+      {\smallbody $\displaystyle w^+_{ij}=\frac{k(a_i,b_j)}{\sum_\ell k(a_i,b_\ell)},\qquad
+        w^-_{ik}=\frac{k(a_i,a_k)}{\sum_{\ell\ne i}k(a_i,a_\ell)}.$\par}
+      \vspace{1.1mm}
+      {\fine The repulsion weights use $k\ne i$, with $w^-_{ii}=0$.\par}
+    \column{.465\textwidth}
+      \sectionline{Choose the kernel for both clouds}
+      {\smallbody\textbf{Standard} $\quad k(a_i,b_j)=k_y(g_i,y_j)$.\par
+      \vspace{1.05mm}
+      \textbf{Input-aware} $\quad k(a_i,b_j)=k_x(x_i,x_j^+)\,k_y(g_i,y_j)$.\par
+      \vspace{1.05mm}
+      Use the same Gaussian factors for both clouds, with
+      $k_s(u,v)=\exp\!\bigl(-\|u-v\|^2/(2\sigma_s^2)\bigr)$ for $s=x,y$.\par}
+  \end{columns}
+  \vspace{1.45mm}
+  \mathstage{2. Compute the drift}{%
+    {\fontsize{10.6}{12}\selectfont
+    $\textcolor{tudblue}{V_i}=
+      \underbrace{\textcolor{tudblue}{\textstyle\bigl(\sum_j w^+_{ij}y_j-g_i\bigr)}}_{\text{attraction to observed outputs}}
+      +\lambda\,\underbrace{\textcolor{driftchange}{\textstyle\bigl(g_i-\sum_{k\ne i}w^-_{ik}g_k\bigr)}}_{\text{repulsion from generated neighbors}}$\par}}
+  \vspace{.65mm}
+  \mathstage{3. Fit the shifted target\par\mdseries Shift by $\eta V_i$ and freeze.}{\regressionloss{\mathcal L_{\mathrm{drift}}}{x_i}{V_i}}
+  {\fine $\eta$ scales the drift. Stopgrad freezes the target during backpropagation. Field before clipping ($\lambda=\eta=1$). \lossref.\par}
+\end{frame}
+
+\begin{frame}[t,label=sinkhornmath]
+  \frametitle{Sinkhorn divergence gives the training direction}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+    \sectionline{1. Measure the mismatch at input $x$}
+    {\smallbody $S_\varepsilon(q,p)=\OT(q,p)-\tfrac12\OT(q,q)-\tfrac12\OT(p,p)$\par}
+    \vspace{.55mm}
+    {\fontsize{7.8}{9.3}\selectfont $\OT(q,p)=\min_{\pi\in\Pi(q,p)}
+      \bigl[\mathbb E_\pi \tfrac12\|u-v\|^2+\varepsilon\,\mathrm{KL}(\pi\|q\otimes p)\bigr]$\par}
+    \vspace{.5mm}
+    {\fine $q=q_x$ is the generated law, $p=p_x$ the channel law. The population objective averages $S_\varepsilon(q_x,p_x)$ over inputs.\par}
+    {\fine $\varepsilon>0$. In $\Pi(q,p)$, the plan has marginals $q,p$.\par}
+    \column{.47\textwidth}
+    \sectionline{2. Move the generated law downhill}
+    {\smallbody Take the negative Wasserstein gradient of $S_\varepsilon$.\par}
+    {\smallbody\centering
+      $\begin{aligned}
+      V_x(u)&=-\nabla_u\!\left[\delta_q S_\varepsilon(q_x,p_x)\right](u)\\
+      &=T_{q_x,p_x}^\varepsilon(u)-T_{q_x,q_x}^\varepsilon(u).
+      \end{aligned}$\par}
+    \vspace{.5mm}
+    {\fine $T^\varepsilon(u)$ is the mean destination from $u$ under the optimal plan. The channel self-cost $\OT(p_x,p_x)$ is fixed.\par}
+  \end{columns}
+  \vspace{.9mm}
+  {\smallbody\textbf{Estimate $V_x(g_i)$ from two plans at the same input.}\enspace
+  Match generated $G$ to observed $Y$ and fresh generated $G'$ using uniform masses.\par}
+  \mathblock{\centering
+    {\fontsize{10.6}{12}\selectfont $
+      \textcolor{tudblue}{\widehat V_i}=
+      \underbrace{\textcolor{tudblue}{\textstyle |G|\sum_j\pi^{GY}_{ij}y_j}}_{\text{channel mean destination}}
+      -\underbrace{\textcolor{driftchange}{\textstyle |G|\sum_k\pi^{GG'}_{ik}g'_k}}_{\text{generated mean destination}},\qquad g_i=g_\theta(x,z_i).$\par}}
+  \vspace{.35mm}
+  \mathstage{3. Fit the shifted target\par\mdseries Shift by $\eta\widehat V_i$ and freeze.}{\regressionloss{\mathcal L_x}{x}{\widehat V_i}}
+  {\fine Average $\mathcal L_x$ over training inputs. \wflowref.\par}
+\end{frame}
+
+\end{document}
